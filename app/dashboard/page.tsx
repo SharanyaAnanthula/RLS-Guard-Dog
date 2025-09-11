@@ -4,12 +4,25 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import { useAuth } from "@/lib/useAuth";
 import Navbar from "@/components/Navbar";
+import type { Session } from "@supabase/supabase-js";
+
+interface ProgressRow {
+  id: string;
+  progress_data: string;
+  created_at: string;
+}
+
+interface ClassroomRow {
+  id: string;
+  classroom_data: string;
+  created_at: string;
+}
 
 export default function DashboardPage() {
   const { session, loading } = useAuth();
-  const [progressRows, setProgressRows] = useState<any[]>([]);
+  const [progressRows, setProgressRows] = useState<ProgressRow[]>([]);
   const [newProgress, setNewProgress] = useState("");
-  const [classroomRows, setClassroomRows] = useState<any[]>([]);
+  const [classroomRows, setClassroomRows] = useState<ClassroomRow[]>([]);
   const [newClassroom, setNewClassroom] = useState("");
 
   useEffect(() => {
@@ -17,6 +30,7 @@ export default function DashboardPage() {
       loadProgress();
       loadClassroom();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session]);
 
   async function loadProgress() {
@@ -26,7 +40,7 @@ export default function DashboardPage() {
       .eq("user_id", session.user.id)
       .order("created_at", { ascending: false });
     if (error) console.error(error);
-    else setProgressRows(data || []);
+    else setProgressRows((data as ProgressRow[]) || []);
   }
 
   async function addProgress(e: React.FormEvent) {
@@ -48,7 +62,7 @@ export default function DashboardPage() {
       .eq("user_id", session.user.id)
       .order("created_at", { ascending: false });
     if (error) console.error(error);
-    else setClassroomRows(data || []);
+    else setClassroomRows((data as ClassroomRow[]) || []);
   }
 
   async function addClassroom(e: React.FormEvent) {
