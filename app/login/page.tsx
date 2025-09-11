@@ -32,7 +32,7 @@ export default function LoginPage() {
       setNote("");
     } else {
       // Fetch user role from profile table
-      let { data: profile, error: profileError } = await supabase
+      const { data: profile, error: profileError } = await supabase
         .from("profiles")
         .select("role")
         .eq("id", data.user.id)
@@ -48,13 +48,21 @@ export default function LoginPage() {
           setLoading(false);
           return;
         }
-        profile = { role };
-      }
-      setNote("");
-      if (profile.role === "teacher") {
-        router.push("/teacher-dashboard");
+        // Use the selected role since we just inserted it
+        const userRole = role;
+        setNote("");
+        if (userRole === "teacher") {
+          router.push("/teacher-dashboard");
+        } else {
+          router.push("/dashboard");
+        }
       } else {
-        router.push("/dashboard");
+        setNote("");
+        if (profile.role === "teacher") {
+          router.push("/teacher-dashboard");
+        } else {
+          router.push("/dashboard");
+        }
       }
     }
     setLoading(false);
@@ -70,7 +78,7 @@ export default function LoginPage() {
       return;
     }
 
-    const { data, error } = await supabase.auth.signUp({
+    const { error } = await supabase.auth.signUp({
       email,
       password,
     });

@@ -33,6 +33,7 @@ export default function DashboardPage() {
   }, [session]);
 
   async function loadProgress() {
+    if (!session) return;
     const { data, error } = await supabase
       .from("progress")
       .select("id, progress_data, created_at")
@@ -44,6 +45,7 @@ export default function DashboardPage() {
 
   async function addProgress(e: React.FormEvent) {
     e.preventDefault();
+    if (!session) return;
     const { error } = await supabase.from("progress").insert([
       { progress_data: newProgress, user_id: session.user.id },
     ]);
@@ -55,6 +57,7 @@ export default function DashboardPage() {
   }
 
   async function loadClassroom() {
+    if (!session) return;
     const { data, error } = await supabase
       .from("classroom")
       .select("id, classroom_data, created_at")
@@ -66,6 +69,7 @@ export default function DashboardPage() {
 
   async function addClassroom(e: React.FormEvent) {
     e.preventDefault();
+    if (!session) return;
     const { error } = await supabase.from("classroom").insert([
       { classroom_data: newClassroom, user_id: session.user.id },
     ]);
