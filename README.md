@@ -1,5 +1,5 @@
  RLS Guard Dog
-Live Demo:https://rls-guard-dog-7s49-git-main-sharanyaananthulas-projects.vercel.app/teacher-dashboard
+Live Demo:https://rls-guard-dog-7s49-git-main-sharanyaananthulas-projects.vercel.app/
 A secure demonstration of Supabase Row Level Security (RLS) with Next.js, showcasing proper data access control between student and teacher roles.
 
  Overview
