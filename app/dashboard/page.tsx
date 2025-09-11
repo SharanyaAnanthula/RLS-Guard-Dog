@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import { useAuth } from "@/lib/useAuth";
 import Navbar from "@/components/Navbar";
-import type { Session } from "@supabase/supabase-js";
 
 interface ProgressRow {
   id: string;
